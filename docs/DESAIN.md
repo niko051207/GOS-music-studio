@@ -1,16 +1,16 @@
 # Desain GOS Music Studio
 
 Web booking untuk satu studio musik di satu lokasi dengan beberapa ruangan.
-Proyek akhir Pemrograman Web, 3 anggota, 3 hari.
+Proyek akhir Pemrograman Web, 3 anggota. Deadline Kamis 17 Desember 2026.
 
 ## 1. Cakupan
 
 | Bagian | Pemilik | Isi |
 |---|---|---|
-| Login dan role | Bersama | register, login, logout, role `customer` dan `admin` |
-| Ruangan | Anggota 1 | daftar dan detail ruangan, peta lokasi, admin mengelola ruangan dan alat |
-| Booking | Anggota 2 | buat, lihat, ubah jadwal, batalkan |
-| Dashboard | Anggota 3 | booking mendatang, riwayat, ulasan |
+| Login dan role | Bersama, dikerjakan niko051207 | register, login, logout, role `customer` dan `admin` |
+| Ruangan | Anggota 1: nur33eee | daftar dan detail ruangan, peta lokasi, admin mengelola ruangan dan alat |
+| Booking | Anggota 2: niko051207 | buat, lihat, ubah jadwal, batalkan |
+| Dashboard | Anggota 3: mdaffarg | booking mendatang, riwayat, ulasan |
 
 Tidak dikerjakan: pembayaran, notifikasi, upload foto, lupa password, kelola user,
 laporan, deployment. Jangan menambah fitur di luar tabel di atas.
@@ -255,14 +255,20 @@ File `.env` tidak boleh di-commit.
 
 ## 11. Cara kerja tim
 
-1. Kerjakan issue kerangka dan login dulu (hari 1). Fitur mulai setelah keduanya ada di `main`.
-2. Satu issue satu branch, contoh `fitur/booking-web`.
-3. Buat pull request ke `main`, tulis `Closes #nomor`. Satu teman cek lalu merge.
+1. Kerangka (#1) dan login (#2) dikerjakan niko051207 lebih dulu. Fitur lain mulai setelah keduanya ada di `main`.
+2. Jangan commit langsung ke `main`. Satu issue satu branch dari `main` terbaru:
+   `fitur/<nama>` untuk kode, `docs/<nama>` untuk dokumen. Contoh `fitur/booking-web`.
+3. Buat pull request ke `main` dengan `Closes #nomor` di deskripsi. Satu teman cek, lalu merge.
+   Issue tertutup otomatis setelah merge.
 4. Di board: pindahkan ke In Progress saat mulai, Done setelah merge.
-5. Ubah file bersama hanya setelah memberi tahu yang lain.
+5. File bersama (`main.go`, `auth.go`, `middleware.go`, `render.go`, `schema.sql`, `seed.sql`,
+   `layout.html`, `style.css`) diubah oleh niko051207. Butuh perubahan di sana: tulis komentar di issue #1.
+6. Tidak ada fitur di luar issue. Ide tambahan dicatat sebagai issue baru dan dikerjakan setelah demo.
 
-| Hari | Tanggal | Target |
-|---|---|---|
-| 1 | 11 Des | kerangka, database, login |
-| 2 | 12 Des | tiga fitur |
-| 3 | 13 Des | gabung, uji, README, latihan demo |
+| Tanggal | Target |
+|---|---|
+| Sab 12 Des | #1 dan #2 di-merge; logika booking mulai |
+| Min 13 Des | #3 sampai #8 dikerjakan |
+| Sen 14 Des | semua PR fitur di-merge, #9 uji dan latihan demo |
+| Sel 15 – Rab 16 Des | belajar, hanya perbaikan bug |
+| Kam 17 Des | pengumpulan |
