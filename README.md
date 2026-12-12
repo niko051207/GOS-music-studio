@@ -3,6 +3,7 @@
 Web booking ruangan studio musik. Proyek akhir Pemrograman Web, Go dan MySQL.
 
 - [Dokumen desain](docs/DESAIN.md): cakupan, database, route, aturan, cara kerja tim.
+- [Catatan pengerjaan dan keamanan](docs/CATATAN.md): riwayat PR dan kontrol keamanan. Perbarui di setiap PR.
 - [Issue](https://github.com/niko051207/GOS-Music-Studio/issues): daftar pekerjaan per anggota.
 
 ## Menjalankan
