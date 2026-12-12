@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GOS Music Studio</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <nav class="container">
+      <a class="brand" href="/">GOS Music Studio</a>
+      <div class="menu">
+        <a href="/">Ruangan</a>
+        {{if .User}}
+          <a href="/dashboard">Dashboard</a>
+          {{if eq .User.Role "admin"}}<a href="/admin/rooms">Kelola</a>{{end}}
+          <form method="post" action="/logout">
+            <button type="submit" class="link">Keluar</button>
+          </form>
+        {{else}}
+          <a href="/login">Masuk</a>
+          <a href="/register">Daftar</a>
+        {{end}}
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    {{template "content" .}}
+  </main>
+</body>
+</html>

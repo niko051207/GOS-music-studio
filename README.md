@@ -5,4 +5,59 @@ Web booking ruangan studio musik. Proyek akhir Pemrograman Web, Go dan MySQL.
 - [Dokumen desain](docs/DESAIN.md): cakupan, database, route, aturan, cara kerja tim.
 - [Issue](https://github.com/niko051207/GOS-Music-Studio/issues): daftar pekerjaan per anggota.
 
-Cara menjalankan ditulis setelah kerangka proyek selesai.
+## Menjalankan
+
+Butuh Go 1.25 atau lebih baru, dan MySQL 8 (misalnya dari Laragon) yang sudah berjalan.
+
+1. Buat database dan isi data contoh. `schema.sql` menghapus data lama.
+
+   ```
+   mysql -u root < schema.sql
+   mysql -u root gos_studio < seed.sql
+   ```
+
+   Di PowerShell, `<` tidak bisa dipakai. Gunakan:
+
+   ```powershell
+   Get-Content schema.sql | mysql -u root
+   Get-Content seed.sql | mysql -u root gos_studio
+   ```
+
+2. Salin `.env.example` menjadi `.env`, lalu sesuaikan `DB_DSN` kalau user atau password MySQL berbeda.
+
+3. Jalankan, lalu buka http://127.0.0.1:8080
+
+   ```
+   go run .
+   ```
+
+## Akun demo
+
+| Role | Email | Password |
+|---|---|---|
+| Customer | budi@gos.test | customer123 |
+| Admin | sesuai `ADMIN_EMAIL` di `.env` | sesuai `ADMIN_PASSWORD` |
+
+## Struktur
+
+| File | Isi | Pemilik |
+|---|---|---|
+| `main.go` | konfigurasi, koneksi database, daftar route | bersama |
+| `render.go` | `render`, `readJSON`, `writeJSON`, `writeError` | bersama |
+| `auth.go` | login, register, session | bersama |
+| `rooms.go` | ruangan | Anggota 1 |
+| `bookings.go` | booking | Anggota 2 |
+| `dashboard.go` | dashboard dan ulasan | Anggota 3 |
+| `templates/` | `layout.html` dan satu file per halaman | sesuai fitur |
+| `static/style.css` | tampilan | bersama |
+| `schema.sql`, `seed.sql` | tabel dan data contoh | bersama |
+
+Halaman baru: buat `templates/<nama>.html` berisi `{{define "content"}} ... {{end}}`,
+lalu panggil `render(w, r, "<nama>", data)`. Di template, data ada di `.Data` dan user yang login di `.User`.
+
+## Test
+
+```
+go test ./...
+go vet ./...
+```
